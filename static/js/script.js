@@ -39,6 +39,7 @@ class ThemeManager {
         document.documentElement.setAttribute('data-theme', newTheme);
         this.updateHighlightTheme(newTheme === 'dark');
         this.updateIcon(!isDark);
+        renderMermaid();
         localStorage.setItem('theme', newTheme);
 
         // Lazy load sound only when needed
@@ -96,14 +97,65 @@ function renderMath() {
     });
 }
 
+function isMermaidCodeBlock(code) {
+    const language = code.dataset.lang || '';
+    return language.toLowerCase() === 'mermaid' || code.classList.contains('language-mermaid');
+}
+
+let mermaidRenderSequence = 0;
+
+async function renderMermaid() {
+    if (typeof mermaid === 'undefined') return;
+
+    const content = document.querySelector('main');
+    if (!content) return;
+
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    mermaid.initialize({
+        startOnLoad: false,
+        securityLevel: 'strict',
+        theme: isDark ? 'dark' : 'default'
+    });
+
+    const codeBlocks = [...content.querySelectorAll('pre code')]
+        .filter(isMermaidCodeBlock);
+    const diagrams = [...content.querySelectorAll('.mermaid-diagram')];
+
+    for (const code of codeBlocks) {
+        const source = code.textContent.trim();
+        const diagram = document.createElement('div');
+        diagram.className = 'mermaid-diagram';
+        diagram.dataset.mermaidSource = source;
+        code.closest('pre').replaceWith(diagram);
+        diagrams.push(diagram);
+    }
+
+    for (const diagram of diagrams) {
+        const source = diagram.dataset.mermaidSource;
+        if (!source) continue;
+
+        try {
+            const { svg, bindFunctions } = await mermaid.render(`mermaid-diagram-${mermaidRenderSequence++}`, source);
+            diagram.innerHTML = svg;
+            bindFunctions?.(diagram);
+        } catch (error) {
+            diagram.classList.add('mermaid-error');
+            diagram.textContent = 'Mermaid diagram could not be rendered.';
+            console.warn('Mermaid rendering failed:', error);
+        }
+    }
+}
+
 
 // Initialize when content is loaded
 if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => {
         new ThemeManager();
         renderMath();
+        renderMermaid();
     });
 } else {
     new ThemeManager();
     renderMath();
+    renderMermaid();
 }

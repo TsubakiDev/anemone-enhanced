@@ -342,6 +342,33 @@ h6:hover .zola-anchor,
   padding: .25rem 0;
 }
 
+/* Mermaid diagrams */
+.mermaid-diagram {
+  align-items: center;
+  background: color-mix(in srgb, var(--text) 3%, transparent);
+  border: 1px solid var(--markdown-border);
+  border-radius: .4rem;
+  display: flex;
+  justify-content: center;
+  margin-block: 1.5rem;
+  max-width: 100%;
+  min-height: 4rem;
+  overflow-x: auto;
+  padding: 1rem;
+}
+
+.mermaid-diagram svg {
+  height: auto;
+  max-width: 100%;
+}
+
+.mermaid-error {
+  color: var(--markdown-muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  justify-content: flex-start;
+  white-space: pre-wrap;
+}
+
 /* icons settings */
 .icon {
     width: var(--icon-size);

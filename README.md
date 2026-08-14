@@ -131,7 +131,7 @@ KaTeX is enabled globally by default. Disable it in the site's `zola.toml` when 
 katex = false
 ```
 
-The advanced Markdown settings require Zola 0.22.1 or newer.
+The advanced Markdown settings require Zola 0.23.0 or newer.
 
 When using Anemone as a theme, copy the Markdown settings into the site's own `zola.toml` because Zola reads Markdown configuration from the site project:
 
@@ -149,6 +149,21 @@ light_theme = "github-light"
 dark_theme = "gruvbox-dark-medium"
 ```
 
+#### Mermaid Diagrams
+
+Use a `mermaid` fenced code block to render flowcharts and other diagrams in the browser:
+
+````markdown
+```mermaid
+flowchart TD
+    A[Write Markdown] --> B{Need a diagram?}
+    B -->|Yes| C[Use Mermaid]
+    B -->|No| D[Keep writing]
+```
+````
+
+Mermaid rendering is enabled by default and follows the theme toggle. Disable it with `mermaid = false` under `[extra]` if the site does not use diagrams. The theme pins Mermaid to version 11.15.0.
+
 #### Display Author Name in Blog Posts
 
 Customize the display of the author's name in your blog posts by toggling the `display_author` variable to either `true` or `false`:
@@ -160,10 +175,10 @@ display_author = true
 
 ### Webrings
 
-Add a webring with a shortcode:
+Add a webring with a Tera component:
 
 ```html
-{{ webring(prev="#", webring="#", webringName="Random Webring", next="#") }}
+{{<webring prev="#" webring="#" webringName="Random Webring" next="#" />}}
 ```
 
 ### Extra Data

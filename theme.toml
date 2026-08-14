@@ -2,7 +2,7 @@ name = "anemone"
 description = "A minimalist Zola theme that prioritizes clean CSS and avoids heavy JavaScript. Enjoy a seamless user experience with lightning-fast load times. Let your content take center stage in a clutter-free, elegant design that enhances readability. Responsive and efficient, anemone brings focus to your ideas."
 license = "MIT"
 homepage = "https://github.com/Speyll/anemone"
-min_version = "0.22.1"
+min_version = "0.23.0"
 demo = "https://anemone.pages.dev"
 
 [extra]

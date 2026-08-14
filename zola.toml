@@ -52,6 +52,7 @@ favicon = "favicon.ico"
 list_pages = false
 twitter_card = true
 enable_search = true
+mermaid = true
 
 ## Navigation
 header_nav = [
