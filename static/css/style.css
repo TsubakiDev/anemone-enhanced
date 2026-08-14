@@ -282,7 +282,8 @@ h6:hover .zola-anchor,
 
 .post-content pre.giallo,
 .content-section pre.giallo {
-  padding: .85rem 0;
+  padding: .85rem 1rem;
+  counter-reset: code-line;
 }
 
 .giallo-l {
@@ -292,11 +293,31 @@ h6:hover .zola-anchor,
 }
 
 .giallo-ln {
+  border-inline-end: 1px solid var(--markdown-border);
+  color: var(--markdown-muted);
   display: inline-block;
-  margin-right: .4em;
+  margin-inline-end: .75em;
   min-width: 3ch;
-  opacity: .7;
-  padding: .05em .4em;
+  padding: .05em .75em .05em .4em;
+  text-align: right;
+  user-select: none;
+}
+
+/* Show a line-number gutter for code blocks without the `linenos` annotation. */
+.post-content pre.giallo .giallo-l:not(:has(.giallo-ln)),
+.content-section pre.giallo .giallo-l:not(:has(.giallo-ln)) {
+  counter-increment: code-line;
+}
+
+.post-content pre.giallo .giallo-l:not(:has(.giallo-ln))::before,
+.content-section pre.giallo .giallo-l:not(:has(.giallo-ln))::before {
+  border-inline-end: 1px solid var(--markdown-border);
+  color: var(--markdown-muted);
+  content: counter(code-line);
+  display: inline-block;
+  margin-inline-end: .75em;
+  min-width: 3ch;
+  padding: .05em .75em .05em .4em;
   text-align: right;
   user-select: none;
 }
@@ -358,8 +379,10 @@ h6:hover .zola-anchor,
 }
 
 .mermaid-diagram svg {
+  display: block;
   height: auto;
-  max-width: 100%;
+  max-width: 100% !important;
+  width: 100% !important;
 }
 
 .mermaid-error {

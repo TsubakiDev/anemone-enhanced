@@ -149,6 +149,8 @@ light_theme = "github-light"
 dark_theme = "gruvbox-dark-medium"
 ```
 
+Highlighted code blocks include a padded gutter and automatic line numbers. Zola annotations such as `linenos`, `linenostart`, and `hl_lines` remain available when you need custom numbering or highlighted lines.
+
 #### Mermaid Diagrams
 
 Use a `mermaid` fenced code block to render flowcharts and other diagrams in the browser:
