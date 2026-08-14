@@ -19,7 +19,7 @@ cd themes
 git clone https://github.com/Speyll/anemone
 ```
 
-2. Enable Anemone in your `config.toml`:
+2. Enable Anemone in your `zola.toml`:
 
 ```toml
 theme = "anemone"
@@ -32,7 +32,7 @@ theme = "anemone"
 This release introduces a **complete rewrite** of the project: simplified, improved, and optimized across the board.
 
 **If you are updating from an older release:**
-1. Open your `config.toml` file and update it as needed (compare with the latest release for reference).
+1. Open your `zola.toml` file and update it as needed (compare with the latest release for reference).
 2. Remove the following line from `content/blog/_index.md`:
    ```toml
    page_template = "blog-page.html"
@@ -67,7 +67,7 @@ tags = ["tag1", "tag2"]
 
 #### Pages List in Homepage
 
-Enable listing of pages in the homepage by adding the following code to `config.toml`:
+Enable listing of pages in the homepage by adding the following code to `zola.toml`:
 
 ```toml
 [extra]
@@ -87,7 +87,7 @@ languageCode = "fr"
 ```
 #### Multilanguage-Ready Navigation Bar
 
-Customize the header navigation links with the following code in the `extra` section of `config.toml`:
+Customize the header navigation links with the following code in the `extra` section of `zola.toml`:
 
 ```toml
 [extra]
@@ -107,6 +107,46 @@ In a page's frontmatter, set `extra.toc` to `true`:
 ```toml
 [extra]
 toc = true
+```
+
+#### Advanced Markdown and Math
+
+Anemone enables Zola's richer Markdown features by default: syntax highlighting, GitHub-style alerts, definition lists, task lists, bottom footnotes, lazy images, and heading anchor links. The theme also loads KaTeX's auto-render extension for inline and display mathematics:
+
+```markdown
+Inline math: $e^{i\pi} + 1 = 0$
+
+$$
+\int_0^1 x^2\,dx = \frac{1}{3}
+$$
+
+> [!TIP]
+> Use alerts for short, high-signal notes.
+```
+
+KaTeX is enabled globally by default. Disable it in the site's `zola.toml` when a project does not need math rendering:
+
+```toml
+[extra]
+katex = false
+```
+
+The advanced Markdown settings require Zola 0.22.1 or newer.
+
+When using Anemone as a theme, copy the Markdown settings into the site's own `zola.toml` because Zola reads Markdown configuration from the site project:
+
+```toml
+[markdown]
+definition_list = true
+bottom_footnotes = true
+github_alerts = true
+lazy_async_image = true
+insert_anchor_links = "right"
+
+[markdown.highlighting]
+style = "class"
+light_theme = "github-light"
+dark_theme = "gruvbox-dark-medium"
 ```
 
 #### Display Author Name in Blog Posts

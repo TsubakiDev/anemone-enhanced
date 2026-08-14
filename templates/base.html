@@ -15,6 +15,17 @@
         <link rel="stylesheet" href="{{ get_url(path='css/style.css') }}">
         <link rel="stylesheet" href="{{ get_url(path='css/custom.css') }}">
 
+        {% if config.markdown.highlighting.style | default(value="inline") == "class" %}
+        <link id="giallo-light" rel="stylesheet" href="{{ get_url(path='giallo-light.css') }}" disabled>
+        <link id="giallo-dark" rel="stylesheet" href="{{ get_url(path='giallo-dark.css') }}" disabled>
+        {% endif %}
+
+        {% if config.extra.katex | default(value=true) %}
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" crossorigin="anonymous">
+        <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js" crossorigin="anonymous"></script>
+        <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+        {% endif %}
+
         <!-- Add favicon with appropriate sizes -->
         <link rel="icon" href="{{ config.base_url }}/{{ config.extra.favicon | default(value='favicon.ico') }}">
         {% block extra_head %}{% endblock %}

@@ -27,6 +27,7 @@ class ThemeManager {
         const initialTheme = savedTheme || (systemDark ? 'dark' : 'light');
 
         document.documentElement.setAttribute('data-theme', initialTheme);
+        this.updateHighlightTheme(initialTheme === 'dark');
         this.updateIcon(initialTheme === 'dark');
     }
 
@@ -36,6 +37,7 @@ class ThemeManager {
         const newTheme = isDark ? 'light' : 'dark';
 
         document.documentElement.setAttribute('data-theme', newTheme);
+        this.updateHighlightTheme(newTheme === 'dark');
         this.updateIcon(!isDark);
         localStorage.setItem('theme', newTheme);
 
@@ -62,12 +64,46 @@ class ThemeManager {
                 `${this.iconBase}${isDark ? this.iconDark : this.iconLight}`);
         }
     }
+
+    updateHighlightTheme(isDark) {
+        const lightTheme = document.getElementById('giallo-light');
+        const darkTheme = document.getElementById('giallo-dark');
+
+        if (lightTheme && darkTheme) {
+            lightTheme.disabled = isDark;
+            darkTheme.disabled = !isDark;
+        }
+    }
+}
+
+function renderMath() {
+    if (typeof renderMathInElement !== 'function') return;
+
+    const content = document.querySelector('main');
+    if (!content) return;
+
+    renderMathInElement(content, {
+        delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '\\[', right: '\\]', display: true },
+            { left: '\\(', right: '\\)', display: false },
+            { left: '$', right: '$', display: false }
+        ],
+        ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+        throwOnError: false,
+        strict: false,
+        trust: false
+    });
 }
 
 
 // Initialize when content is loaded
 if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => new ThemeManager());
+    document.addEventListener('DOMContentLoaded', () => {
+        new ThemeManager();
+        renderMath();
+    });
 } else {
     new ThemeManager();
+    renderMath();
 }
